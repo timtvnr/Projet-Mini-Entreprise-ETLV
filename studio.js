@@ -3,27 +3,12 @@ const questions = [
     "Votre matière",
     "Comment vos cheveux sèchent-ils à l’air libre ?",
     "Observez une mèche sans brushing ni produit coiffant.",
-    ["Lisses", "Ondulés", "Bouclés", "Crépus"],
-  ],
-  [
-    "Votre matière",
-    "Entre deux doigts, comment sentez-vous une mèche ?",
-    "On parle ici de l’épaisseur du cheveu, pas du volume de la chevelure.",
     [
-      "À peine : elle est fine",
-      "Légèrement : elle est moyenne",
-      "Nettement : elle est épaisse",
-    ],
-  ],
-  [
-    "Vos racines",
-    "Comment évoluent vos racines entre deux lavages ?",
-    "Pensez à une semaine ordinaire plutôt qu’au lendemain d’une séance de sport.",
-    [
-      "Elles regraissent vite",
-      "Elles restent confortables",
-      "Elles tiraillent facilement",
-    ],
+      "Lisses",
+      "Ondulés",
+      "Bouclés",
+      "Crépus"
+    ]
   ],
   [
     "Vos longueurs",
@@ -32,35 +17,8 @@ const questions = [
     [
       "Elles glissent facilement",
       "Elles font des nœuds",
-      "Elles sont rêches ou cassantes",
-    ],
-  ],
-  [
-    "Votre rythme",
-    "À quel rythme faites-vous votre shampoing ?",
-    "Votre routine doit s’adapter à votre agenda, pas l’inverse.",
-    [
-      "Tous les jours ou presque",
-      "Deux à trois fois par semaine",
-      "Une fois par semaine ou moins",
-    ],
-  ],
-  [
-    "Vos habitudes",
-    "Quelle technique fait partie de votre routine ?",
-    "Si vous en utilisez plusieurs, choisissez la plus fréquente.",
-    [
-      "Brushing ou plaques",
-      "Coloration ou décoloration",
-      "Tresses ou coiffure protectrice",
-      "Aucune de ces techniques",
-    ],
-  ],
-  [
-    "Vos soirées",
-    "Comment portez-vous vos cheveux pour dormir ?",
-    "Le geste du soir prépare aussi le coiffage du lendemain.",
-    ["Détachés", "Attachés ou tressés", "Sous un bonnet ou un foulard"],
+      "Elles sont rêches ou cassantes"
+    ]
   ],
   [
     "Votre priorité",
@@ -70,46 +28,19 @@ const questions = [
       "Des longueurs souples",
       "Du volume en racines",
       "Des boucles mieux définies",
-      "Moins de frisottis",
-    ],
+      "Moins de frisottis"
+    ]
   ],
   [
-    "Votre temps",
-    "Combien de temps avez-vous pour le soin après le lavage ?",
-    "Nous ajusterons les étapes à votre disponibilité.",
+    "Votre couleur",
+    "Vos longueurs portent-elles une coloration ?",
+    "Cette information complète vos habitudes de coiffage, même si vous faites surtout des brushings.",
     [
-      "Express : 5 minutes",
-      "Classique : 10 minutes",
-      "Rituel : 20 minutes ou plus",
-    ],
-  ],
-];
-questions.push(
-  [
-    "Votre longueur",
-    "Où arrivent vos pointes aujourd’hui ?",
-    "Observez vos cheveux tels que vous les portez le plus souvent.",
-    [
-      "Au-dessus du menton",
-      "Entre le menton et les épaules",
-      "Sous les épaules",
-    ],
-  ],
-  [
-    "Votre densité",
-    "Quand vous tracez une raie, que voyez-vous ?",
-    "La densité décrit le nombre de cheveux, pas leur épaisseur.",
-    [
-      "Mon cuir chevelu est bien visible",
-      "Une raie fine et régulière",
-      "La raie se dessine difficilement",
-    ],
-  ],
-  [
-    "Votre séchage",
-    "Après la douche, comment séchez-vous vos cheveux ?",
-    "Choisissez la méthode que vous utilisez le plus.",
-    ["À l’air libre", "Au diffuseur", "À la brosse et au sèche-cheveux"],
+      "Non, ma couleur est naturelle",
+      "Oui, coloration ou mèches",
+      "Oui, décoloration",
+      "Je préfère ne pas préciser"
+    ]
   ],
   [
     "Votre rendez-vous",
@@ -119,36 +50,15 @@ questions.push(
       "Raccourcir franchement",
       "Garder ma longueur",
       "Changer le mouvement autour du visage",
-      "Découvrir une coiffure tressée",
-    ],
-  ],
-  [
-    "Votre style",
-    "Quelle finition vous ressemble le plus ?",
-    "Imaginez votre coiffure un matin ordinaire, sans occasion particulière.",
-    [
-      "Une ligne nette et graphique",
-      "Un mouvement souple et naturel",
-      "Un volume rond et affirmé",
-    ],
-  ],
-);
-questions.push([
-  "Votre couleur",
-  "Vos longueurs portent-elles une coloration ?",
-  "Cette information complète vos habitudes de coiffage, même si vous faites surtout des brushings.",
-  [
-    "Non, ma couleur est naturelle",
-    "Oui, coloration ou mèches",
-    "Oui, décoloration",
-    "Je préfère ne pas préciser",
-  ],
-]);
+      "Découvrir une coiffure tressée"
+    ]
+  ]
+];
 const countQuestions = questions.length;
 function restoreQuiz() {
   let raw;
   try {
-    raw = JSON.parse(load("nhAnswers") || "[]");
+    raw = JSON.parse(load("nhExpressAnswers") || "[]");
   } catch {
     raw = [];
   }
@@ -159,7 +69,7 @@ function restoreQuiz() {
         break;
       valid.push(raw[i]);
     }
-  const pos = Number(load("nhStep"));
+  const pos = Number(load("nhExpressStep"));
   return [
     valid,
     Number.isInteger(pos)
@@ -170,29 +80,29 @@ function restoreQuiz() {
 let [answers, step] = restoreQuiz();
 const audiences=['Bébé','Enfant','Adolescent','Adulte','Senior','Je préfère ne pas préciser'];
 let audience=audiences.includes(load('nhAudience'))?load('nhAudience'):'';
-function routeLength(){return audience==='Bébé'?0:audience==='Enfant'?4:countQuestions}
+function routeLength(){return audience==='Bébé'?0:audience==='Enfant'?2:countQuestions}
 function restartConsultation(){audience='';store('nhAudience',null);step=0;answers=[];persistQuiz();openQuiz()}
 function chooseAudience(i){audience=audiences[i];store('nhAudience',audience);step=Math.min(step,routeLength());openQuiz()}
 function openQuiz(){
- if(!audience){quizView().innerHTML=`<div class="results">${head('POUR TOUS LES ÂGES','Pour qui préparez-vous cette routine ?')}<p>Pour vous ou pour un proche, sans distinction de genre. Pour un bébé ou un enfant, un adulte accompagne le parcours.</p><div class="choices">${audiences.map((x,i)=>`<button class="option" onclick="chooseAudience(${i})">${x}</button>`).join('')}</div></div>`;return}
+ if(!audience){quizView().innerHTML=`<div class="results">${head('POUR TOUS LES ÂGES','Pour qui préparez-vous cette routine ?')}<p>Cinq questions pour votre routine, deux pour un enfant et un accès direct pour bébé. Pour un bébé ou un enfant, un adulte accompagne le parcours.</p><div class="choices">${audiences.map((x,i)=>`<button class="option" onclick="chooseAudience(${i})">${x}</button>`).join('')}</div></div>`;return}
  if(step<routeLength())return quiz();
  if(audience==='Bébé'||audience==='Enfant'){
- const baby=audience==='Bébé';quizView().innerHTML=`<div class="results">${head('LE CARNET FAMILLE',baby?'La première routine de bébé':'Une routine pour votre enfant')}<p>${baby?'Privilégiez des gestes simples, sans coiffants. Avant tout achat, vérifiez sur le produit réel l’âge indiqué et la notice.':'Un adulte accompagne le lavage et le démêlage. '+(answers[0]>=2?'Démêlez les boucles avec douceur, mèche par mèche.':'Commencez le démêlage par les pointes, sans tirer.')+' Vérifiez sur la notice que le soin convient à l’âge de l’enfant.'}</p><h2>${baby?'Le soin du bain':'Laver et démêler'}</h2><div class="grid">${cards(baby?[products[7]]:[products[1],products[13]])}</div>${salonSuggestions()}<button onclick="restartConsultation()">Refaire le diagnostic</button></div>`;draw();return}
+ const baby=audience==='Bébé';quizView().innerHTML=`<div class="results">${head('LE CARNET FAMILLE',baby?'La première routine de bébé':'Une routine pour votre enfant')}<p>${baby?'Privilégiez des gestes simples, sans coiffants. Avant tout achat, vérifiez sur le produit réel l’âge indiqué et la notice.':'Un adulte accompagne le lavage et le démêlage. '+(answers[0]>=2?'Démêlez les boucles avec douceur, mèche par mèche.':'Commencez le démêlage par les pointes, sans tirer.')+(answers[1]>0?' Travaillez les mèches emmêlées par petites sections.':'')+' Vérifiez sur la notice que le soin convient à l’âge de l’enfant.'}</p><h2>${baby?'Le soin du bain':'Laver et démêler'}</h2><div class="grid">${cards(baby?[products[7]]:[products[1],products[13]])}</div>${salonSuggestions()}<button onclick="restartConsultation()">Refaire le diagnostic</button></div>`;draw();return}
  routine();
 }
 function quizView() {
   return document.getElementById("quiz");
 }
 function persistQuiz() {
-  store("nhAnswers", JSON.stringify(answers));
-  store("nhStep", String(step));
+  store("nhExpressAnswers", JSON.stringify(answers));
+  store("nhExpressStep", String(step));
 }
 function quiz() {
   const [theme, title, hint, opts] = questions[step],
-    chapter = step < 4 ? 0 : step < 9 ? 1 : 2;
+    chapter = step < 2 ? 0 : step < 4 ? 1 : 2;
   const chapters = [
     "Observer sa matière",
-    "Décrire ses gestes",
+    "Préciser ses besoins",
     "Dessiner son style",
   ];
   quizView().innerHTML = `<div class="quizside"><span class="tag">NEW H’AIR · CONSULTATION</span><div><span class="tag">LE CARNET PERSONNEL</span><h3>Le portrait<br><em>de vos cheveux.</em></h3><p>De la racine aux pointes, un parcours pour composer votre routine et préparer votre prochain rendez-vous.</p></div><ul>${chapters.map((c, i) => `<li class="${chapter === i ? "current" : ""}">${i < chapter ? "✓" : "•"} ${c}</li>`).join("")}</ul></div><form class="quizbody" id="questionForm"><div class="quizmeta"><span class="eyebrow">${theme.toUpperCase()}</span><strong>Question ${step + 1} sur ${routeLength()}</strong></div><progress aria-label="Question en cours" value="${step + 1}" max="${routeLength()}"></progress><fieldset><legend tabindex="-1">${title}</legend><p>${hint}</p><div class="choices">${opts.map((x, i) => `<label class="option"><input type="radio" name="response" value="${i}" ${answers[step] === i ? "checked" : ""} required><span>${x}</span></label>`).join("")}</div></fieldset><div class="quizcontrols"><button type="button" class="back" ${step ? "" : "disabled"} onclick="moveQuiz(-1)">← Retour</button><button class="cta" type="submit">${step === routeLength() - 1 ? "Voir mon carnet" : "Continuer"} →</button></div><small>Votre progression est enregistrée sur cet appareil.</small><button type="button" class="back" onclick="restartConsultation()">Changer de destinataire</button></form>`;
@@ -223,90 +133,21 @@ function moveQuiz(delta) {
   }
 }
 function styleNotes() {
-  const [len, density, dry, wish, finish] = answers.slice(9),
-    look =
-      wish === 3
-        ? 2
-        : wish === 2
-          ? 4
-          : wish === 0
-            ? finish === 2
-              ? 5
-              : 3
-            : finish === 0 && len < 2
-              ? 1
-              : answers[0] >= 2
-                ? 0
-                : 4;
-  return `<div class="salonnote"><span class="eyebrow">À EMPORTER AU SALON</span><h3>Votre piste : ${styles[look][0]}</h3><p>${styles[look][2]} ${["Sur une coupe courte, montrez la nuque que vous souhaitez dégager.", "À mi-longueur, précisez si vous voulez encore pouvoir attacher vos cheveux.", "Sur cheveux longs, indiquez la longueur que vous voulez conserver."][len]}</p><p>${["Travaillez par petites touches pour ne pas alourdir les racines.", "Répartissez le soin uniformément sur les longueurs.", "Séparez votre chevelure en plusieurs sections pour répartir le soin."][density]} ${["Pour le séchage naturel, pressez les longueurs dans une serviette sans frotter.", "Au diffuseur, choisissez un souffle doux.", "Pour le brushing, gardez le sèche-cheveux en mouvement."][dry]}</p>${A("Feuilleter le carnet des styles", "inspiration", "link")}</div>`;
+  const wish=answers[4];
+  const look=wish===3?2:wish===2?4:wish===0?3:answers[0]>=2?0:1;
+  return `<div class="salonnote"><span class="eyebrow">À EMPORTER AU SALON</span><h3>Votre piste : ${styles[look][0]}</h3><p>${styles[look][2]}</p>${A("Feuilleter le carnet des styles","inspiration","link")}</div>`;
 }
-function routine() {
-  const [texture, width, root, ends, freq, tech, night, goal, time] = answers;
-  // Only the four non-demographic products may enter a consultation kit.
-  const mask = texture >= 2 || (ends > 0 && time > 0);
-  const colored =
-    [1, 2].includes(answers[14]) || (answers[14] === 3 && tech === 1);
-  const oil = colored || goal === 0 || goal === 3;
-  const gel = goal === 2 || (texture >= 1 && goal !== 1);
-  const kit = [
-    1,
-    ...(mask ? [0] : []),
-    ...(oil ? [2] : []),
-    ...(gel ? [4] : []),
+function routine(){
+  const [texture,ends,goal,color]=answers;
+  const mask=texture>=2||ends>0, colored=[1,2].includes(color), oil=colored||goal===0||goal===3, gel=goal===2||(texture>=1&&goal!==1);
+  const kit=[1,...(mask?[0]:[]),...(oil?[2]:[]),...(gel?[4]:[])];
+  const steps=[
+    ['01 · LE LAVAGE','Nettoyer les racines','Massez doucement le cuir chevelu mouillé, puis rincez sans frotter les pointes.'],
+    ['02 · LE SOIN','Préparer les longueurs',mask?'Appliquez le masque sur les longueurs et respectez le temps de pose indiqué.':'Pressez les longueurs dans une serviette sans les frotter.'],
+    ['03 · LA FINITION','Coiffer sans brusquer',['Lissez une goutte d’huile sur les pointes.','Soulevez les racines du bout des doigts pendant le séchage.','Froissez doucement les mèches humides avec un peu de gel.','Répartissez une touche d’huile sur les frisottis.'][goal]],
+    ['04 · LE SOIR','Préparer le lendemain',ends>0?'Démêlez doucement en partant des pointes ; évitez les attaches serrées.':'Préférez une attache souple si vous attachez vos cheveux la nuit.']
   ];
-  const steps = [
-    [
-      "01 · LE LAVAGE",
-      "Nettoyer les racines",
-      [
-        "Concentrez le shampoing sur les racines plutôt que de frotter les longueurs.",
-        "Massez doucement le cuir chevelu avec la pulpe des doigts.",
-        "Préférez un massage léger et un rinçage à l’eau tiède.",
-      ][root] +
-        " " +
-        [
-          "Pour vos lavages fréquents, gardez une petite quantité de produit.",
-          "Répartissez vos deux ou trois lavages selon vos besoins.",
-          "Le jour du lavage, travaillez par sections pour bien répartir le shampoing.",
-        ][freq],
-    ],
-    [
-      "02 · LE SOIN",
-      "Assouplir les longueurs",
-      `${mask ? "Appliquez le masque nutritif" : "Pressez doucement une serviette"} ${width === 0 ? "sur les pointes uniquement" : "sur les demi-longueurs et les pointes"}. ${ends ? "Démêlez en remontant progressivement depuis les pointes." : "Lissez doucement les mèches avec les doigts."} ${time === 0 ? "Gardez un rituel court." : "Respectez le temps de pose indiqué sur le soin."}`,
-    ],
-    [
-      "03 · LA FINITION",
-      "Coiffer sans brusquer",
-      [
-        "Lissez une petite goutte d’huile sur les pointes.",
-        "Décollez les racines du bout des doigts pendant le séchage.",
-        "Froissez vos mèches humides avec un peu de gel.",
-        "Répartissez une touche d’huile sur les frisottis.",
-      ][goal] +
-        " " +
-        (texture > 1
-          ? "Manipulez les boucles le moins possible pendant le séchage."
-          : "Épongez vos cheveux sans frotter."),
-    ],
-    [
-      "04 · LE SOIR",
-      "Préparer le lendemain",
-      [
-        "Si vos longueurs s’emmêlent, essayez une tresse souple.",
-        "Gardez votre attache souple et sans traction.",
-        "Choisissez un bonnet confortable, sans serrer les tempes.",
-      ][night] +
-        " " +
-        [
-          "Avant le prochain brushing, pensez à la protection thermique.",
-          "Espacez les retouches de couleur si vos pointes sont fragiles.",
-          "Alternez les raies et évitez les tresses trop serrées.",
-          "Au réveil, replacez les mèches avec les doigts.",
-        ][tech],
-    ],
-  ];
-  quizView().innerHTML = `<div class="results">${head("VOTRE ORDONNANCE BEAUTÉ · 4 GESTES", "Votre routine sur mesure")}<p>${questions[0][3][texture]} · ${questions[7][3][goal]} · ${questions[8][3][time]}</p><div class="steps">${steps.map(([k, t, p]) => `<article><span class="eyebrow">${k}</span><h3>${t}</h3><p>${p}</p></article>`).join("")}</div>${styleNotes()}<h2>Votre sélection de soins</h2><ul class="kit-uses">${kit.map(i=>`<li><strong>${products[i][0]}</strong> · ${products[i][4]}</li>`).join("")}</ul><div class="grid">${cards(kit.map((n) => products[n]))}</div><button class="cta" onclick="cart.push(${kit.join(",")});save();bag()">Ajouter ma sélection au panier</button>${salonSuggestions()} <button onclick="restartConsultation()">Refaire le diagnostic</button></div>`;
+  quizView().innerHTML = `<div class="results">${head("VOTRE ORDONNANCE BEAUTÉ · 4 GESTES", "Votre routine sur mesure")}<p>${questions[0][3][texture]} · ${questions[2][3][goal]}</p><div class="steps">${steps.map(([k, t, p]) => `<article><span class="eyebrow">${k}</span><h3>${t}</h3><p>${p}</p></article>`).join("")}</div>${styleNotes()}<h2>Votre sélection de soins</h2><ul class="kit-uses">${kit.map(i=>`<li><strong>${products[i][0]}</strong> · ${products[i][4]}</li>`).join("")}</ul><div class="grid">${cards(kit.map((n) => products[n]))}</div><button class="cta" onclick="cart.push(${kit.join(",")});save();bag()">Ajouter ma sélection au panier</button>${salonSuggestions()} <button onclick="restartConsultation()">Refaire le diagnostic</button></div>`;
   draw();
 }
 function readOrders() {

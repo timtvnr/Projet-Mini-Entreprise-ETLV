@@ -12,9 +12,9 @@ function salonSuggestions(product=null){
   else {
     if(audience==='Enfant')add('family','Vous préparez un rendez-vous pour un enfant : la coupe enfant figure parmi les prestations.');
     if(complete){
-      if(answers[12]===3)add('braids','Vous envisagez une coiffure tressée. Précisez le modèle souhaité avant de réserver.');
-      if(answers[0]>=2 || answers[7]===2)add('curls','Votre réponse sur la texture ou la définition des boucles correspond à cette spécialité.');
-      if([1,2].includes(answers[14]))add('color','Vous avez indiqué une coloration ou des mèches : ce salon propose un service couleur.');
+      if(answers[4]===3)add('braids','Vous envisagez une coiffure tressée. Précisez le modèle souhaité avant de réserver.');
+      if(answers[0]>=2 || answers[2]===2)add('curls','Votre réponse sur la texture ou la définition des boucles correspond à cette spécialité.');
+      if([1,2].includes(answers[3]))add('color','Vous avez indiqué une coloration ou des mèches : ce salon propose un service couleur.');
     }
     if(product===4 || product===8)add('curls','Pour accompagner le travail des boucles et de leur mouvement entre deux lavages.');
     if(!picks.size)add('color','Une adresse mixte pour discuter de votre coupe et de vos gestes de coiffage, quelle que soit votre identité.');
