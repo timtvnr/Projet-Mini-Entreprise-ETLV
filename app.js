@@ -28,7 +28,7 @@ const pages = [
   I = (n) => `<i data-i="${n}"></i>`,
   draw = () =>
     document
-      .querySelectorAll("[data-i]")
+      .querySelectorAll("[data-i]:empty")
       .forEach((e) => (e.innerHTML = icons[e.dataset.i] || "")),
   A = (t, id, c = "cta") =>
     `<a class="${c}" href="#${id}">${t} ${I("arrow-right")}</a>`;
@@ -161,7 +161,7 @@ function cards(arr) {
     arr
       .map((p) => {
         let n = products.indexOf(p);
-        return `<article class="card"><div class="photo"><img loading="lazy" ${photoSize(p[2])} src="assets/${p[2]}.webp" alt="${p[0]}" onclick="detail(${n})">${productBadge(p)}<button aria-label="Favori : ${p[0]}" aria-pressed="${fav.includes(n)}" class="fav ${fav.includes(n) ? "on" : ""}" onclick="favorite(${n},this)">${I("heart")}</button></div><div class="info"><span class="eyebrow">${p[1].toUpperCase()}</span><h3><a href="#" onclick="detail(${n});return false">${p[0]}</a></h3><small class="audience-tag">${audienceLabel(p)}</small><p class="product-purpose">${p[4]}</p><div class="product-meta"><span>${careGuides[p[2]][0]}</span><strong>${price(p[3])}</strong></div><button class="add-care" onclick="cart.push(${n});save();bag()">Ajouter au panier</button></div></article>`;
+        return `<article class="card"><div class="photo"><img loading="lazy" decoding="async" ${photoSize(p[2])} src="assets/${p[2]}.webp" alt="${p[0]}" onclick="detail(${n})">${productBadge(p)}<button aria-label="Favori : ${p[0]}" aria-pressed="${fav.includes(n)}" class="fav ${fav.includes(n) ? "on" : ""}" onclick="favorite(${n},this)">${I("heart")}</button></div><div class="info"><span class="eyebrow">${p[1].toUpperCase()}</span><h3><a href="#" onclick="detail(${n});return false">${p[0]}</a></h3><small class="audience-tag">${audienceLabel(p)}</small><p class="product-purpose">${p[4]}</p><div class="product-meta"><span>${careGuides[p[2]][0]}</span><strong>${price(p[3])}</strong></div><button class="add-care" onclick="addToCart([${n}])">Ajouter au panier</button></div></article>`;
       })
       .join("") || "<p>Aucun soin ne correspond à ces filtres.</p>"
   );
@@ -171,13 +171,44 @@ function favorite(n, b) {
   store("fav", JSON.stringify(fav));
   b.classList.toggle("on", fav.includes(n));
   b.setAttribute("aria-pressed", String(fav.includes(n)));
-  if (location.hash === "#favoris") render();
+  const card = b.closest(".card");
+  if (location.hash === "#favoris" && card && !fav.includes(n)) {
+    const done = () => { card.remove(); if (!fav.length) render({ keepScroll: true }); };
+    if (card.animate && matchMedia("(prefers-reduced-motion: no-preference)").matches)
+      card.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.96)" }], { duration: 220, easing: "ease-in" }).onfinish = done;
+    else done();
+  }
+}
+// Adding a product confirms with a short notice instead of opening the cart.
+let toastTimer;
+function addToCart(items) {
+  cart.push(...items);
+  save();
+  const label = items.length > 1 ? `${items.length} soins ajoutés au panier` : `${products[items[0]][0]} ajouté au panier`;
+  let t = document.getElementById("toast");
+  if (!t) {
+    t = document.createElement("div");
+    t.id = "toast";
+    t.setAttribute("role", "status");
+    t.innerHTML = '<span></span><button type="button" onclick="hideToast();bag()">Voir le panier</button>';
+  }
+  (document.querySelector("dialog[open]") || document.body).append(t);
+  t.firstChild.textContent = label;
+  t.classList.remove("show");
+  void t.offsetWidth;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 3200);
+}
+function hideToast() {
+  clearTimeout(toastTimer);
+  document.getElementById("toast")?.classList.remove("show");
 }
 const head = (k, t) => `<div class="eyebrow">${k}</div><h2>${t}</h2>`,
   select = (a, t) =>
     `<select aria-label="${t}" onchange="filter()"><option value="">${t}</option>${a.map((x) => `<option>${x}</option>`).join("")}</select>`;
 const portraits = [["hero","Les boucles libres"],["pate","Le court texturé"],["mousse","Le volume argenté"],["demelant","Le geste en famille"],["afro","Le volume naturel"]];
-function portraitMarkup(){return `<div class="portrait" role="region" aria-label="Carnet de textures"><div class="portrait-images">${portraits.map(([img,label],i)=>`<img src="assets/${img}.webp" alt="${label}" width="720" height="540" aria-hidden="${i!==0}" class="${i===0?"shown":""}">`).join("")}</div><div class="portrait-bar"><div><small>CARNET DE TEXTURES</small><strong data-caption>01 / ${String(portraits.length).padStart(2,"0")} · ${portraits[0][1]}</strong></div><div class="portrait-controls"><button data-play aria-label="Mettre le diaporama en pause">Ⅱ</button><button data-next aria-label="Portrait suivant">→</button></div></div></div>`;}
+function portraitMarkup(){return `<div class="portrait" role="region" aria-label="Carnet de textures"><div class="portrait-images">${portraits.map(([img,label],i)=>`<img src="assets/${img}.webp" alt="${label}" width="720" height="540" decoding="async" ${i===0?'fetchpriority="high"':'loading="lazy"'} aria-hidden="${i!==0}" class="${i===0?"shown":""}">`).join("")}</div><div class="portrait-bar"><div><small>CARNET DE TEXTURES</small><strong data-caption>01 / ${String(portraits.length).padStart(2,"0")} · ${portraits[0][1]}</strong></div><div class="portrait-controls"><button data-play aria-label="Mettre le diaporama en pause">Ⅱ</button><button data-next aria-label="Portrait suivant">→</button></div></div></div>`;}
 function home() {
   return `<section class="origin-cover"><div class="origin-copy"><span class="eyebrow">NEW H’AIR &nbsp; / &nbsp; NOTRE HISTOIRE</span><h1>Quatre prénoms,<br><em>une même idée.</em></h1><p>Et si choisir un soin commençait par comprendre ses cheveux, plutôt que par remplir son panier ? C’est la question qui nous a réunis.</p><div class="byline">Pauline · Cameron · Louise · Timothée</div></div>${portraitMarkup()}</section><small class="imagecredit">Carnet de textures · Images générées</small>
 <section class="letter"><div>${head("LE MOT DE L’ÉQUIPE", "Pourquoi New H’air ?")}</div><div><p>Entre deux shampoings qui se ressemblent et des conseils qui se contredisent, il n’est pas toujours facile de savoir par où commencer. Nous avons créé cette mini-entreprise pour rendre ce choix plus simple.</p><p>Notre point de départ, ce sont les gestes du quotidien : démêler ses pointes, préserver une boucle ou se coiffer avant de partir. Femmes, hommes, jeunes, seniors et familles avec enfants ou bébés : nous voulons que chacun puisse trouver une routine adaptée à ses cheveux, à son temps et à son budget.</p></div></section>
@@ -231,7 +262,7 @@ function detail(n) {
   let p = products[n];
   const [format,texture,moment,tip]=careGuides[p[2]];
   pop(
-    `<span class="eyebrow">${p[1]}</span><h2>${p[0]}</h2><img class="detailphoto" ${photoSize(p[2])} src="assets/${p[2]}.webp" alt="${p[0]}"><dl class="care-specs"><div><dt>Format</dt><dd>${format}</dd></div><div><dt>Texture</dt><dd>${texture}</dd></div><div><dt>Dans la routine</dt><dd>${moment}</dd></div></dl><p>${productNotes[n][0]}</p><p><strong>Rayon :</strong> ${audienceLabel(p)} · Collection sans distinction de genre.</p><p><strong>Pour quel usage ?</strong> ${p[4]}.</p><p><strong>Le geste :</strong> ${productNotes[n][1]}</p><div class="care-tip"><strong>Le conseil pratique</strong><p>${tip}</p></div><small class="demo-note">Collection New H’air · For your Hair</small><b>${price(p[3])}</b><br><button class="cta" onclick="cart.push(${n});save();bag()">Ajouter au panier</button>${salonSuggestions(n)}`,
+    `<span class="eyebrow">${p[1]}</span><h2>${p[0]}</h2><img class="detailphoto" ${photoSize(p[2])} src="assets/${p[2]}.webp" alt="${p[0]}"><dl class="care-specs"><div><dt>Format</dt><dd>${format}</dd></div><div><dt>Texture</dt><dd>${texture}</dd></div><div><dt>Dans la routine</dt><dd>${moment}</dd></div></dl><p>${productNotes[n][0]}</p><p><strong>Rayon :</strong> ${audienceLabel(p)} · Collection sans distinction de genre.</p><p><strong>Pour quel usage ?</strong> ${p[4]}.</p><p><strong>Le geste :</strong> ${productNotes[n][1]}</p><div class="care-tip"><strong>Le conseil pratique</strong><p>${tip}</p></div><small class="demo-note">Collection New H’air · For your Hair</small><b>${price(p[3])}</b><br><button class="cta" onclick="addToCart([${n}])">Ajouter au panier</button>${salonSuggestions(n)}`,
   );
 }
 function save() {
@@ -264,7 +295,7 @@ function findPosition() {
     { timeout: 10000 },
   );
 }
-function render() {
+function render(options = {}) {
   let n = Math.max(0, ids.indexOf(location.hash === "#community-title" ? "reseaux" : location.hash.slice(1)));
   if (modal.open) modal.close();
   document.title = pages[n] + " · New H’air";
@@ -276,10 +307,10 @@ function render() {
   content.innerHTML = [
     home,
     () =>
-      "<h2>La boutique</h2>" +
-      `<section class="everyday"><div><span class="eyebrow">COLLECTION MIXTE · NEW H’AIR</span><h3>Les gestes n’ont pas de genre.</h3><p>Femmes, hommes, ados, seniors : choisissez selon la texture et le geste recherché. Pour les plus petits, découvrez les références bébé et junior.</p></div><div class="everyday-photos">${[['pate','Texturiser'],['mousse','Mettre en volume'],['demelant','Démêler en famille']].map(([img,label])=>`<figure><img src="assets/${img}.webp" width="440" height="330" alt="${label}"><figcaption>${label}</figcaption></figure>`).join('')}</div></section><div class="filters">${select([...new Set(products.map((x) => x[1]))], "Types de soins")}${select(products.map(x=>x[4]), "Tous les usages")}${select(["€", "€€", "€€€"], "Tous les prix")}${select(["Prix croissant","Prix décroissant"],"Trier par prix")}${select(ageGroups,"Tous les âges")}</div><p id="resultCount" aria-live="polite">${products.length} soins</p><div class="grid" id="catalog">${cards(products)}</div>`,
+      head("COLLECTION NEW H’AIR", "La boutique") +
+      `<section class="everyday"><div><span class="eyebrow">COLLECTION MIXTE · NEW H’AIR</span><h3>Les gestes n’ont pas de genre.</h3><p>Femmes, hommes, ados, seniors : choisissez selon la texture et le geste recherché. Pour les plus petits, découvrez les références bébé et junior.</p></div><div class="everyday-photos">${[['pate','Texturiser'],['mousse','Mettre en volume'],['demelant','Démêler en famille']].map(([img,label])=>`<figure><img loading="lazy" decoding="async" src="assets/${img}.webp" width="440" height="330" alt="${label}"><figcaption>${label}</figcaption></figure>`).join('')}</div></section><div class="filters">${select([...new Set(products.map((x) => x[1]))], "Types de soins")}${select(products.map(x=>x[4]), "Tous les usages")}${select(["€", "€€", "€€€"], "Tous les prix")}${select(["Prix croissant","Prix décroissant"],"Trier par prix")}${select(ageGroups,"Tous les âges")}</div><p id="resultCount" aria-live="polite">${products.length} soins</p><div class="grid" id="catalog">${cards(products)}</div>`,
     () =>
-      "<h2>Mon diagnostic</h2>" +
+      head("CONSULTATION PERSONNELLE", "Mon diagnostic") +
       '<div class="panel" id="quiz"></div>',
     () =>
       head("AUTOUR DE VOUS", "Coiffeurs spécialisés") +
@@ -295,10 +326,16 @@ function render() {
   if (n === 2) openQuiz();
   if (n === 3) locate(45.1885, 5.7245);
   draw();
-  window.scrollTo(0, 0);
+  if (!options.keepScroll) window.scrollTo({ top: 0, behavior: "instant" });
   content.dispatchEvent(new Event("nh:page"));
 }
-window.onhashchange = render;
+// Cross-fade between pages where the browser supports view transitions.
+window.onhashchange = () => {
+  hideToast();
+  if (document.startViewTransition && matchMedia("(prefers-reduced-motion: no-preference)").matches)
+    document.startViewTransition(() => render());
+  else render();
+};
 save();
 
 const styles = [
@@ -355,7 +392,7 @@ function styleGallery() {
     styles
       .map(
         ([t, img, desc, brief, key]) =>
-          `<article class="card"><div class="photo"><img loading="lazy" ${photoSize(img)} src="assets/${img}.webp" alt="${t}"></div><div class="info"><span class="eyebrow">${img === "tresses" ? "COIFFURE TRESSÉE" : "FORME & TEXTURE"}</span><h3>${t}</h3><p>${desc}</p><details><summary>Les mots à dire au salon</summary><p>${brief}</p></details><a class="cta" href="https://www.google.com/maps/search/${encodeURIComponent(key + " Grenoble")}">Trouver un spécialiste →</a></div></article>`,
+          `<article class="card"><div class="photo"><img loading="lazy" decoding="async" ${photoSize(img)} src="assets/${img}.webp" alt="${t}"></div><div class="info"><span class="eyebrow">${img === "tresses" ? "COIFFURE TRESSÉE" : "FORME & TEXTURE"}</span><h3>${t}</h3><p>${desc}</p><details><summary>Les mots à dire au salon</summary><p>${brief}</p></details><a class="cta" href="https://www.google.com/maps/search/${encodeURIComponent(key + " Grenoble")}">Trouver un spécialiste →</a></div></article>`,
       )
       .join("") +
     '</div><p class="guideintro">Pour aller plus loin : quelle frange selon la forme du visage ? <a href="https://www.franckprovost-expert.com/le-mag-expert/coiffure/quelle-frange-selon-la-forme-de-mon-visage_a1086">Lire le guide Franck Provost</a></p>'
