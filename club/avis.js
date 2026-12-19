@@ -36,6 +36,7 @@ const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } c
 const mineList = () => (Array.isArray(st.mine) ? st.mine : []).filter(r => r && r.s >= 1 && r.s <= 5 && r.t && r.b);
 const all = () => [...mineList().map((r, i) => ({...r, mine: true, id: 'm' + i})), ...REVIEWS.map((r, i) => ({...r, id: 'r' + i}))];
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = n => n.toLocaleString('fr-FR');
 const fmt = n => n.toLocaleString('fr-FR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const label = s => s >= 4.3 ? 'Excellent' : s >= 3.8 ? 'Très bien' : s >= 3 ? 'Moyen' : s >= 2 ? 'Médiocre' : 'Mauvais';
 const ago = iso => { const days = Math.round((TODAY - new Date(iso)) / 864e5); return days <= 0 ? 'Aujourd’hui' : days === 1 ? 'Hier' : days < 7 ? `Il y a ${days} jours` : days < 30 ? `Il y a ${Math.round(days / 7)} semaine${days >= 11 ? 's' : ''}` : `Il y a ${Math.round(days / 30)} mois`; };
@@ -45,7 +46,7 @@ const stars = (v, size = '') => `<span class="stars ${size}" role="img" aria-lab
 const tones = ['#e8d9cf', '#f2c5b4', '#dfe7f1', '#e5dff3', '#dcefe2', '#f5e5c4'];
 const face = n => `<span class="face" style="background:${tones[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % tones.length]}">${esc(n.replace(/^Mme /, '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span>`;
 
-let filt = {star: 0, topic: '', q: '', sort: 'recent', replied: false}, pageNo = 1;
+let filt = {stars: [], topic: '', q: '', sort: 'recent', replied: false}, pageNo = 1;
 const PER = 8;
 
 function stats() {
@@ -57,8 +58,8 @@ function stats() {
 
 function renderTop() {
   const S = stats();
-  document.getElementById('hero').innerHTML = `<div class="hero-in"><img class="logo" src="../assets/logo.webp" alt="Logo New H’air"><div class="hero-txt"><span class="claimed">✓ Page gérée par l’entreprise</span><h1>New H’air</h1><p class="sum">Avis <b>${S.total}</b> · <b>${label(S.avg)}</b></p><div class="score">${stars(S.avg, 'lg')}<b>${fmt(S.avg)}</b></div><p class="cats"><a href="../index.html#boutique">Soins capillaires</a> · <a href="../index.html#coiffeurs">Conseil coiffure</a> · Grenoble</p></div><div class="hero-act"><a class="btn line" href="../index.html">Visiter le site ↗</a><button class="btn" data-act="write">Écrire un avis</button></div></div>`;
-  document.getElementById('side').innerHTML = `<section class="card"><h2>Note globale</h2><div class="big">${fmt(S.avg)}<small>/5</small></div>${stars(S.avg)}<p class="muted">${label(S.avg)} · basé sur ${S.total} avis</p><div class="bars">${S.dist.map(([k, n]) => `<button class="bar${filt.star === k ? ' on' : ''}" data-star="${k}" aria-pressed="${filt.star === k}"><span>${k} étoile${k > 1 ? 's' : ''}</span><i><b style="width:${Math.round(n / S.total * 100)}%"></b></i><em>${Math.round(n / S.total * 100)} %</em></button>`).join('')}</div></section>
+  document.getElementById('hero').innerHTML = `<div class="hero-in"><div class="hero-main"><img class="logo" src="../assets/logo.webp" alt="Logo New H’air"><div class="hero-txt"><span class="claimed">✓ Profil revendiqué</span><h1>New H’air</h1><p class="sum">Avis ${num(S.total)} <span class="dot">•</span> <b>${label(S.avg)}</b></p><div class="score">${stars(S.avg, 'lg')}<b>${fmt(S.avg)}</b><button class="info" data-act="howto" aria-label="Comment la note est calculée">ⓘ</button></div><p class="cats"><a href="../index.html#boutique">Soins capillaires</a> · <a href="../index.html#coiffeurs">Conseil coiffure</a></p></div></div><a class="site-card" href="../index.html"><span class="sc-url">timtvnr.github.io/new-hair <b>↗</b></span><span class="sc-sub">Visiter ce site</span></a></div>`;
+  document.getElementById('side').innerHTML = `<section class="card rating"><div class="rhead"><h2>Avis</h2><b class="rtotal">${num(S.total)}</b></div><div class="rscore">${stars(S.avg)}<span>${fmt(S.avg)} · ${label(S.avg)}</span></div><div class="bars">${S.dist.map(([k, n]) => `<label class="bar${filt.stars.includes(k) ? ' on' : ''}"><input type="checkbox" data-starbox="${k}" ${filt.stars.includes(k) ? 'checked' : ''}><span>${k} étoile${k > 1 ? 's' : ''}</span><i><b style="width:${Math.round(n / S.total * 100)}%"></b></i><em>${Math.round(n / S.total * 100)} %</em></label>`).join('')}</div></section>
   <section class="card"><h2>Engagement de l’entreprise</h2><ul class="facts"><li><b>${S.negPct} %</b> des avis négatifs ont reçu une réponse</li><li>Répond généralement en <b>moins de 48 h</b></li><li>Page créée en <b>octobre 2026</b></li></ul></section>
   <section class="card"><h2>À propos de New H’air</h2><p>Mini-entreprise de quatre élèves du lycée Philippine Duchesne ITEC Boisfleury, à Grenoble. Diagnostic capillaire gratuit, conseils de coiffage et collection de soins pour toutes les textures et tous les âges.</p><p class="contact">📍 Grenoble, France<br>🌐 <a href="../index.html">timtvnr.github.io/new-hair</a><br>📸 <a href="instagram.html">@newhair.grenoble</a> · <a href="facebook.html">Facebook</a></p></section>
   <section class="card note"><h2>Comment sont recueillis ces avis ?</h2><p>Cette page fait partie du projet pédagogique de la mini-entreprise. Les avis affichés sont <b>scénarisés</b> à partir des retours de l’équipe et de son entourage pour illustrer le fonctionnement d’une page d’avis. Les avis que vous écrivez ici restent uniquement sur votre appareil.</p></section>`;
@@ -69,7 +70,7 @@ function renderTop() {
 
 function filtered() {
   const q = filt.q.trim().toLowerCase();
-  let list = all().filter(r => (!filt.star || r.s === filt.star) && (!filt.topic || (r.k || []).includes(filt.topic)) && (!filt.replied || r.r) && (!q || (r.t + ' ' + r.b + ' ' + r.n).toLowerCase().includes(q)));
+  let list = all().filter(r => (!filt.stars.length || filt.stars.includes(r.s)) && (!filt.topic || (r.k || []).includes(filt.topic)) && (!filt.replied || r.r) && (!q || (r.t + ' ' + r.b + ' ' + r.n).toLowerCase().includes(q)));
   const useful = r => r.u + Number(!!st['u' + r.id]);
   if (filt.sort === 'recent') list.sort((a, b) => b.d.localeCompare(a.d));
   else if (filt.sort === 'useful') list.sort((a, b) => useful(b) - useful(a));
@@ -92,18 +93,21 @@ function renderList() {
   const list = filtered(), pages = Math.max(1, Math.ceil(list.length / PER));
   pageNo = Math.min(pageNo, pages);
   const shown = list.slice((pageNo - 1) * PER, pageNo * PER);
-  const active = [filt.star && `${filt.star} étoile${filt.star > 1 ? 's' : ''}`, filt.topic, filt.replied && 'Avec réponse', filt.q && `« ${filt.q} »`].filter(Boolean);
+  const active = [filt.stars.length && filt.stars.slice().sort((a,b)=>b-a).map(k=>k+'★').join(', '), filt.topic, filt.replied && 'Avec réponse', filt.q && `« ${filt.q} »`].filter(Boolean);
   document.getElementById('count').innerHTML = `<b>${list.length}</b> avis${active.length ? ` · ${active.map(esc).join(' · ')} <button class="clear" data-act="clear">Effacer les filtres</button>` : ''}`;
   document.getElementById('list').innerHTML = shown.map(reviewCard).join('') || '<div class="empty"><b>Aucun avis ne correspond</b><p>Essayez une autre note ou un autre mot-clé.</p><button class="btn line" data-act="clear">Voir tous les avis</button></div>';
   document.getElementById('pager').innerHTML = pages > 1 ? `<button data-page="${pageNo - 1}" ${pageNo === 1 ? 'disabled' : ''} aria-label="Page précédente">‹ Précédente</button>${Array.from({length: pages}, (_, k) => `<button data-page="${k + 1}" class="${k + 1 === pageNo ? 'on' : ''}" aria-current="${k + 1 === pageNo ? 'page' : 'false'}">${k + 1}</button>`).join('')}<button data-page="${pageNo + 1}" ${pageNo === pages ? 'disabled' : ''} aria-label="Page suivante">Suivante ›</button>` : '';
 }
 
-function render() { renderTop(); renderList(); }
+function renderWriteBar() {
+  document.getElementById('writebar').innerHTML = `<span class="face ghost">?</span><button class="wlink" data-act="write">Écrire un avis</button><div class="wstars" aria-label="Choisir une note">${[1,2,3,4,5].map(k => `<button data-rate="${k}" aria-label="${k} étoile${k > 1 ? 's' : ''}">${STAR}</button>`).join('')}</div>`;
+}
+function render() { renderTop(); renderWriteBar(); renderList(); }
 
 // ---- Écrire un avis ----
 const dlg = document.getElementById('write');
-function openWrite() {
-  let rating = 0;
+function openWrite(preset = 0) {
+  let rating = preset;
   dlg.innerHTML = `<form method="dialog" id="wform"><button type="button" class="x" data-act="close" aria-label="Fermer">×</button><img src="../assets/logo.webp" alt=""><h2 id="wtitle">Évaluez votre expérience récente</h2><p class="muted">New H’air · Grenoble</p>
     <fieldset class="pick"><legend>Votre note</legend><div class="pickstars">${[1,2,3,4,5].map(k => `<label><input type="radio" name="s" value="${k}" required><span>${STAR}</span><span class="sr">${k} étoile${k > 1 ? 's' : ''}</span></label>`).join('')}</div><b class="picklabel">Sélectionnez une note</b></fieldset>
     <label>Racontez-nous votre expérience<textarea name="b" required minlength="25" maxlength="1200" placeholder="Qu’avez-vous aimé ? Qu’est-ce qui pourrait être amélioré ? (25 caractères minimum)"></textarea><small class="counter">0 / 1200</small></label>
@@ -120,12 +124,13 @@ function openWrite() {
   f.addEventListener('change', e => { if (e.target.name === 's') { rating = +e.target.value; paint(rating); } });
   const ta = f.elements.b, counter = f.querySelector('.counter');
   ta.oninput = () => counter.textContent = `${ta.value.length} / 1200`;
+  if (preset) { f.querySelector(`input[name=s][value="${preset}"]`).checked = true; paint(preset); }
   f.onsubmit = e => {
     e.preventDefault();
     const r = {n: f.elements.n.value.trim(), s: rating, t: f.elements.t.value.trim(), b: ta.value.trim(), x: f.elements.x.value || '2026-12-19', d: '2026-12-19', c: 1, u: 0, k: []};
     if (!r.s || !r.n || !r.t || r.b.length < 25) return;
     st.mine = [r, ...mineList()]; persist();
-    dlg.close(); filt = {star: 0, topic: '', q: '', sort: 'recent', replied: false}; pageNo = 1;
+    dlg.close(); filt = {stars: [], topic: '', q: '', sort: 'recent', replied: false}; pageNo = 1;
     document.getElementById('q').value = ''; document.getElementById('sort').value = 'recent'; document.getElementById('replied').checked = false;
     render(); toast('Merci ! Votre avis est publié sur cet appareil.');
     document.getElementById('m0')?.scrollIntoView({behavior: 'smooth', block: 'center'});
@@ -137,15 +142,17 @@ function toast(m) { const t = document.getElementById('toast'); t.textContent = 
 document.addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const x = b.dataset;
   if (x.act === 'write') return openWrite();
+  if (x.act === 'howto') return toast('Note = moyenne de tous les avis affichés sur cette page.');
   if (x.act === 'close') return dlg.close();
-  if (x.act === 'clear') { filt = {...filt, star: 0, topic: '', q: '', replied: false}; document.getElementById('q').value = ''; document.getElementById('replied').checked = false; pageNo = 1; return render(); }
-  if (x.star) { filt.star = filt.star === +x.star ? 0 : +x.star; pageNo = 1; render(); return document.getElementById('count').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  if (x.act === 'clear') { filt = {...filt, stars: [], topic: '', q: '', replied: false}; document.getElementById('q').value = ''; document.getElementById('replied').checked = false; pageNo = 1; return render(); }
+  if (x.rate) return openWrite(+x.rate);
   if (x.topic) { filt.topic = filt.topic === x.topic ? '' : x.topic; pageNo = 1; return render(); }
   if (x.page) { pageNo = +x.page; renderList(); return document.getElementById('count').scrollIntoView({behavior: 'smooth', block: 'start'}); }
   if (x.use) { st['u' + x.use] = !st['u' + x.use]; persist(); renderList(); return document.querySelector(`[data-use="${x.use}"]`)?.focus(); }
   if (x.del) { const k = +x.del.slice(1); st.mine = mineList().filter((_, i) => i !== k); persist(); render(); return toast('Avis supprimé'); }
   if (x.share) { const url = location.href.split('#')[0] + '#' + x.share; try { if (navigator.share) await navigator.share({title: 'Avis sur New H’air', url}); else { await navigator.clipboard.writeText(url); toast('Lien de l’avis copié'); } } catch (err) { if (err.name !== 'AbortError') toast(url); } }
 });
+document.addEventListener('change', e => { const k = e.target.dataset?.starbox; if (!k) return; const v = +k; filt.stars = e.target.checked ? [...filt.stars, v] : filt.stars.filter(x => x !== v); pageNo = 1; renderTop(); renderList(); document.querySelector(`[data-starbox="${v}"]`)?.focus(); });
 document.getElementById('q').addEventListener('input', e => { filt.q = e.target.value; pageNo = 1; renderList(); });
 document.getElementById('sort').addEventListener('change', e => { filt.sort = e.target.value; pageNo = 1; renderList(); });
 document.getElementById('replied').addEventListener('change', e => { filt.replied = e.target.checked; pageNo = 1; renderList(); });
