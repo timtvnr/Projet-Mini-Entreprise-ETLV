@@ -5,40 +5,40 @@ const ME = 'newhair.grenoble';
 const posts = [
   {img:['afro','gel'], title:'Porter son volume au naturel', place:'Grenoble, France', date:'17 décembre', ago:'2 j', likes:412, pinned:true,
    text:'On garde du volume sur les côtés pour dessiner une forme bien ronde ✨ Swipe pour voir le gel qu’on utilise pour définir 👉\nQuel détail tu montrerais à ton coiffeur ?\n#cheveuxcrepus #afro #newhair #grenoble',
-   comments:[['lou.carnet','Le volume sur les côtés, c’est exactement la forme que je cherchais 😍','2 j',14],['jade.l','On peut garder un peu de longueur dessus ?','2 j',3],[ME,'@jade.l oui ! Montre au salon la hauteur que tu veux garder 🙌','1 j',5]]},
+   comments:[["lou.carnet","Le volume sur les côtés, c’est exactement la forme que je cherchais 😍","2 j",14],["jade.l","On peut garder un peu de longueur dessus ?","2 j",3],[ME,"@jade.l oui ! Montre au salon la hauteur que tu veux garder, avec ta main à plat au-dessus de la tête 🙌","1 j",5,1],["amina.b","Le gel en 2e photo, il fige ou il reste souple ?","2 j",4],[ME,"@amina.b il reste souple si tu froisses les boucles une fois sèches 😉","1 j",3,1],["kenza.curls","Enfin une coupe afro qui n’est pas juste « on coupe tout » 👏👏","1 j",9],["yanis.38","Ma sœur a exactement cette coupe, je lui montre","1 j",1],["rose.alpes","La lumière sur cette photo 🔥","22 h",2]]},
   {img:['pate'], title:'Le court texturé', place:'Lycée Philippine Duchesne', date:'14 décembre', ago:'5 j', likes:356, pinned:true, reel:true, views:'2 874',
    text:'Trois mèches, un peu de pâte, et c’est tout 💪 La pâte se chauffe d’abord entre les doigts, puis on pince quelques mèches plutôt que toute la coupe.\n#coupecourte #hairtips #newhair',
-   comments:[['milo.38','Tu mets la pâte avant ou après le séchage ?','5 j',2],[ME,'@milo.38 sur cheveux secs ! Commence par 2-3 mèches seulement','5 j',6],['sam.atelier','Le geste est super clair 🔥','4 j',4]]},
+   comments:[["milo.38","Tu mets la pâte avant ou après le séchage ?","5 j",2],[ME,"@milo.38 sur cheveux secs ! Commence par 2-3 mèches seulement, sinon tu ne vois plus où ajouter du relief","5 j",6,1],["sam.atelier","Le geste est super clair 🔥","4 j",4],["nathan.r","Ça tient toute la journée au lycée ? 😅","4 j",7],[ME,"@nathan.r testé par Cameron du matin au soir, même en EPS 💪","4 j",11,1],["lucas_drt","Pâte ou cire pour des cheveux épais ?","3 j",1],[ME,"@lucas_drt plutôt la cire si tes cheveux sont très épais, elle tient plus","3 j",2,1],["enzo.gnb","Je viens de commander 🙏","2 j",3]]},
   {img:['mousse'], title:'Argenté et aérien', place:'Grenoble, France', date:'10 décembre', ago:'1 sem.', likes:298,
    text:'Un mouvement léger sur des cheveux argentés : notre inspiration du jour 🤍 Le gris, ça se porte avec fierté.\n#cheveuxblancs #silverhair #newhair',
-   comments:[['iris.gris','Enfin une inspiration avec des cheveux argentés ! 🙏','1 sem.',21],['rose.alpes','Ce gris avec le volume sur le dessus 🤍','1 sem.',7]]},
+   comments:[["iris.gris","Enfin une inspiration avec des cheveux argentés ! 🙏","1 sem.",21],["rose.alpes","Ce gris avec le volume sur le dessus 🤍","1 sem.",7],["mamie.claude38","Ma petite-fille m’a montré votre page, très joli travail les jeunes","1 sem.",16],[ME,"@mamie.claude38 merci beaucoup, ça nous touche énormément 🥹","1 sem.",6,1],["patrick.v","On a souvent l’impression que les cheveux blancs c’est « laisser tomber », ici c’est tout l’inverse","6 j",8],["iris.gris","@patrick.v exactement !","6 j",2,1]]},
   {img:['demelant','conditioner'], title:'Le rituel du démêlage', place:'Grenoble, France', date:'6 décembre', ago:'1 sem.', likes:241,
    text:'Les matins pressés avec les enfants 😅 Notre astuce : on commence par les pointes et on remonte petit à petit, sans tirer.\n#routinefamille #demelage #newhair',
-   comments:[['noa.family','Je garde cette idée pour le démêlage du matin, merci !','1 sem.',9],['ines.c','Vous commencez par les racines ou les pointes ?','1 sem.',1],[ME,'@ines.c toujours par les pointes 😉','1 sem.',4]]},
+   comments:[["noa.family","Je garde cette idée pour le démêlage du matin, merci !","1 sem.",9],["ines.c","Vous commencez par les racines ou les pointes ?","1 sem.",1],[ME,"@ines.c toujours par les pointes, en tenant la mèche au-dessus du nœud 😉","1 sem.",4,1],["sophie.m.38","Ma fille hurle à chaque démêlage 😩 on essaie demain","1 sem.",5],[ME,"@sophie.m.38 courage ! Le démêlant sur cheveux bien mouillés change tout, tiens-nous au courant","1 sem.",3,1],["sophie.m.38","@newhair.grenoble zéro cri ce matin, je n’y croyais pas 😂","6 j",12,1],["karim.b","Le peigne à dents larges, ça change vraiment ?","6 j",2]]},
   {img:['rideau'], title:'Une frange qui s’ouvre', place:'Grenoble, France', date:'2 décembre', ago:'2 sem.', likes:387,
    text:'La frange rideau, on l’adore 😍 Pour l’expliquer au salon : indique à quelle hauteur doit tomber la mèche la plus courte.\n#frangerideau #curtainbangs #newhair',
-   comments:[['lia.studio','Je montrerais cette longueur de frange au salon !','2 sem.',11],['max.l','Je garde la photo pour mon prochain rendez-vous 📌','2 sem.',3]]},
+   comments:[["lia.studio","Je montrerais cette longueur de frange au salon !","2 sem.",11],["max.l","Je garde la photo pour mon prochain rendez-vous 📌","2 sem.",3],["clara.vnt","C’est galère à coiffer le matin ou pas ?","2 sem.",4],[ME,"@clara.vnt 2 minutes au sèche-cheveux avec une brosse ronde, en écartant vers l’extérieur 👌","2 sem.",6,1],["manon.lpt","J’ai fait la même la semaine dernière, je valide à 100 %","12 j",5],["jade.l","Trop belle 😍","12 j",1]]},
   {img:['huile'], title:'Le geste en finition', place:'Grenoble, France', date:'28 novembre', ago:'3 sem.', likes:205,
    text:'Une goutte dans les paumes, on frotte, puis un passage léger sur les pointes. On en rajoute seulement si besoin 💧\n#huilecapillaire #pointes #newhair',
-   comments:[['camille.r','Juste sur les pointes ?','3 sem.',1],[ME,'@camille.r oui, juste les pointes, et une seule goutte pour commencer','3 sem.',3],['sacha.notes','Bonne idée de commencer par une seule goutte','3 sem.',2]]},
+   comments:[["camille.r","Juste sur les pointes ?","3 sem.",1],[ME,"@camille.r oui, juste les pointes, et une seule goutte pour commencer","3 sem.",3,1],["sacha.notes","Bonne idée de commencer par une seule goutte, j’en mettais beaucoup trop 🙈","3 sem.",2],["emma.blonde","Ça marche sur cheveux décolorés ?","3 sem.",3],[ME,"@emma.blonde oui, c’est même là qu’elle est la plus utile ✨","3 sem.",2,1],["louis.dlr","Le flacon est trop beau","2 sem.",4]]},
   {img:['tresses'], title:'Les tresses sculptées', place:'Grenoble, France', date:'24 novembre', ago:'3 sem.', likes:468,
    text:'Des tresses comme des sculptures 🖤 Avant de réserver, précise la taille des tresses et demande une tension confortable.\n#tresses #braids #coiffureafro',
-   comments:[['amina.b','Magnifique 😍😍','3 sem.',8],['theo.s','Ça prend combien de temps à faire ?','3 sem.',0],[ME,'@theo.s ça dépend de la taille, demande au salon au moment de réserver !','3 sem.',2]]},
+   comments:[["amina.b","Magnifique 😍😍","3 sem.",8],["theo.s","Ça prend combien de temps à faire ?","3 sem.",0],[ME,"@theo.s ça dépend de la taille : de 3 h à toute une journée ! Demande au salon au moment de réserver","3 sem.",2,1],["fatou.d","Le motif est incroyable, c’est où à Grenoble ?","3 sem.",6],[ME,"@fatou.d on a mis nos adresses dans le carnet grenoblois sur notre site 📍","3 sem.",3,1],["kenza.curls","Pensez au bonnet en satin la nuit pour les garder plus longtemps 💡","2 sem.",14],[ME,"@kenza.curls super conseil, merci 🙏","2 sem.",2,1]]},
   {img:['solide','shampoing'], title:'La trousse du week-end', place:'Annecy, France', date:'19 novembre', ago:'4 sem.', likes:176,
    text:'Le shampoing solide part en week-end avec nous 🧳 Pense à le sortir de sa boîte en arrivant pour qu’il sèche bien.\n#zerodechet #shampoingsolide #newhair',
-   comments:[['theo.s','La boîte reste ouverte après la douche ?','4 sem.',1],[ME,'@theo.s oui, laisse-le sécher avant de refermer 👍','4 sem.',2]]},
+   comments:[["theo.s","La boîte reste ouverte après la douche ?","4 sem.",1],[ME,"@theo.s oui, laisse-le sécher avant de refermer 👍","4 sem.",2,1],["zoe.green","Le zéro déchet 🌱 trop bien","4 sem.",5],["hugo.trail","Parfait pour les sorties en montagne, ça prend pas de place","4 sem.",3],["marie.annecy","Il dure combien de lavages environ ?","3 sem.",1],[ME,"@marie.annecy à peu près autant qu’un flacon de 250 ml si tu le laisses bien sécher","3 sem.",2,1]]},
   {img:['pixie'], title:'La coupe pixie', place:'Grenoble, France', date:'15 novembre', ago:'5 sem.', likes:322,
    text:'Courte à la nuque, du relief sur le dessus ✂️ Choisis la longueur que tu veux garder sur le front avant la coupe.\n#pixiecut #coupecourte #newhair',
-   comments:[['jade.l','J’ose pas encore mais un jour 😂','5 sem.',6],['lou.carnet','Trop belle cette coupe','5 sem.',2]]},
+   comments:[["jade.l","J’ose pas encore mais un jour 😂","5 sem.",6],["lou.carnet","Trop belle cette coupe","5 sem.",2],[ME,"@jade.l on t’attend 😏✂️","5 sem.",4,1],["oceane.r","Je l’ai fait l’an dernier, meilleure décision de ma vie","5 sem.",11],["nina.k","Ça repousse vite si on regrette ? 😬","4 sem.",3],["oceane.r","@nina.k environ 1 cm par mois, mais on ne regrette pas 😄","4 sem.",5,1]]},
   {img:['brume'], title:'Le réveil des boucles', place:'Grenoble, France', date:'10 novembre', ago:'6 sem.', likes:189, reel:true, views:'1 932',
    text:'Pas besoin de tout remouiller le matin 🌿 Quelques pressions de brume dans les mains, puis sur les mèches aplaties.\n#boucles #curlyhair #routine',
-   comments:[['sarah.m','Il faut remouiller toute la tête ?','6 sem.',0],[ME,'@sarah.m non, seulement les mèches à remettre en forme !','6 sem.',3]]},
+   comments:[["sarah.m","Il faut remouiller toute la tête ?","6 sem.",0],[ME,"@sarah.m non, seulement les mèches à remettre en forme !","6 sem.",3,1],["kenza.curls","Le refresh du matin, indispensable pour les bouclées","6 sem.",7],["lea.wavy","Ça sent bon ?","5 sem.",1],[ME,"@lea.wavy une odeur très légère, ça ne reste pas","5 sem.",1,1]]},
   {img:['carre'], title:'Le carré graphique', place:'Grenoble, France', date:'4 novembre', ago:'7 sem.', likes:301,
    text:'Une ligne nette qui souligne la mâchoire 🖤 Montre où tu veux que le carré arrive une fois les cheveux secs.\n#carre #bob #newhair',
-   comments:[['alice.b','Il peut rester assez long pour être attaché ?','7 sem.',2],[ME,'@alice.b dis-le au salon avant la coupe, c’est possible !','7 sem.',1],['sam.atelier','La ligne de cette coupe est très nette','7 sem.',4]]},
+   comments:[["alice.b","Il peut rester assez long pour être attaché ?","7 sem.",2],[ME,"@alice.b oui, dis-le au salon avant la coupe : on garde quelques centimètres de plus derrière","7 sem.",1,1],["sam.atelier","La ligne de cette coupe est très nette","7 sem.",4],["julie.prof","Le carré, c’est intemporel 👌","7 sem.",3],["thomas.gr","Ma copine veut la même, je lui envoie","6 sem.",1]]},
   {img:['hero','logo'], title:'Notre toute première publication', place:'Grenoble, France', date:'28 octobre', ago:'8 sem.', likes:537,
    text:'Bienvenue chez New H’air ✨ On est Pauline, Cameron, Louise et Timothée, et on lance notre mini-entreprise au lycée ! Notre idée : comprendre ses cheveux avant de choisir un soin.\nAbonne-toi pour suivre l’aventure 💛\n#minientreprise #newhair #grenoble',
-   comments:[['lou.carnet','Trop fière de vous !! 👏👏','8 sem.',32],['mme.durand','Bravo à toute l’équipe, beau projet','8 sem.',18],['noa.family','Hâte de tester le diagnostic','8 sem.',7]]}
+   comments:[["lou.carnet","Trop fière de vous !! 👏👏","8 sem.",32],["mme.durand","Bravo à toute l’équipe, beau projet","8 sem.",18],[ME,"@mme.durand merci madame 🙏","8 sem.",6,1],["noa.family","Hâte de tester le diagnostic","8 sem.",7],["pauline.nh","Fière de faire partie de cette aventure avec vous 💛","8 sem.",24],["cameron.nh","Ça commence 🚀","8 sem.",19],["louise.nh","On vous prépare plein de choses, restez connectés ✨","8 sem.",17],["timothee.nh","Merci pour tous vos messages !!","8 sem.",21]]}
 ];
 const tagged = [
   {img:'masque', by:'lou.carnet', text:'Mon dimanche soin avec le masque @newhair.grenoble 🧖‍♀️'},
@@ -82,7 +82,7 @@ const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } ca
 const mine = i => Array.isArray(s['comments'+i]) ? s['comments'+i] : [];
 const liked = i => !!s['like'+i], saved = i => !!s['save'+i];
 const likeCount = i => posts[i].likes + Number(liked(i));
-const commentCount = i => posts[i].comments.length + 4 + mine(i).length;
+const commentCount = i => posts[i].comments.length + mine(i).length;
 const wide = matchMedia('(min-width: 900px)');
 let tab = 'grid';
 
@@ -154,7 +154,7 @@ function postMarkup(i) {
 }
 function commentsMarkup(i) {
   const p = posts[i];
-  const row = ([u,t,ago,l],k) => `<div class="crow${u===ME&&k?' reply':''}">${face(u)}<div><p><b>${u}</b> ${u===ME?'<span class="author">Auteur</span> ':''}<small>${ago}</small><br>${caption(t)}</p><small class="cmeta">${l?`${l} mention${l>1?'s':''} J’aime · `:''}Répondre</small></div><button class="cheart" aria-label="Aimer le commentaire">${svg('heart')}</button></div>`;
+  const row = ([u,t,ago,l,r]) => `<div class="crow${r?' reply':''}">${face(u)}<div><p><b>${u}</b> ${u===ME?'<span class="author">Auteur</span> ':''}<small>${ago}</small><br>${caption(t)}</p><small class="cmeta">${l?`${l} mention${l>1?'s':''} J’aime · `:''}Répondre</small></div><button class="cheart" aria-label="Aimer le commentaire">${svg('heart')}</button></div>`;
   return `<div class="crow first">${face(ME)}<div><p><b>${ME}</b> ${caption(p.text)}</p><small class="cmeta">${p.ago}</small></div></div>` + p.comments.map(row).join('') + mine(i).map(t => row(['vous', t, 'maintenant', 0], 0)).join('');
 }
 function openFeed(i) {
