@@ -7,14 +7,13 @@ const salonDirectory = {
 };
 function salonSuggestions(product=null){
   const picks=new Map();const add=(key,why)=>{if(!picks.has(key))picks.set(key,why)};
-  const complete=audience && step>=routeLength();
-  if(product===7 || audience==='Bébé')add('family','Pour une première coupe : ce salon propose des coupes enfant. Demandez à partir de quel âge il accueille les tout-petits.');
-  else {
-    if(audience==='Enfant')add('family','Vous préparez un rendez-vous pour un enfant : la coupe enfant figure parmi les prestations.');
-    if(complete){
-      if(answers[4]===3)add('braids','Vous envisagez une coiffure tressée. Précisez le modèle souhaité avant de réserver.');
-      if(answers[0]>=2 || answers[2]===2)add('curls','Votre réponse sur la texture ou la définition des boucles correspond à cette spécialité.');
-      if([1,2].includes(answers[3]))add('color','Vous avez indiqué une coloration ou des mèches : ce salon propose un service couleur.');
+  const complete=quizDone();
+  if(audience==='Enfant')add('family','Tu prépares un rendez-vous pour ton enfant : ce salon propose des coupes enfant.');
+  {
+    if(complete && audience!=='Enfant'){
+      if(ans('salon')===3)add('braids','Tu as envie de tresses : précise le modèle et la taille souhaités avant de réserver.');
+      if(ans('texture')>=2 || ans('goal')===2)add('curls','Tes boucles méritent un spécialiste des cheveux bouclés, frisés et crépus.');
+      if(ans('color')>0)add('color','Tu as indiqué une coloration : ce salon propose un service couleur et balayage.');
     }
     if(product===4 || product===8)add('curls','Pour accompagner le travail des boucles et de leur mouvement entre deux lavages.');
     if(!picks.size)add('color','Une adresse mixte pour discuter de votre coupe et de vos gestes de coiffage, quelle que soit votre identité.');

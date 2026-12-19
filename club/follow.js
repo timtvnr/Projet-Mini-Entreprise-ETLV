@@ -9,7 +9,7 @@ function bindFollowerCount(network, state, persist) {
   function draw() {
     const following = state.follow === true;
     count.textContent = number.format(definitions[network].followers + Number(following));
-    button.textContent = following ? 'Abonné(e) ✓' : 'Suivre';
+    button.textContent = following ? (network === 'instagram' ? 'Suivi(e)' : 'Abonné(e) ✓') : 'Suivre';
     button.setAttribute('aria-pressed', String(following));
     button.title = following ? 'Se désabonner' : 'Suivre le profil';
   }

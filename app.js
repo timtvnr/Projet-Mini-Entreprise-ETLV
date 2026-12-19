@@ -47,7 +47,7 @@ const products = [
   ["Gel définition", "Gel", "gel", 14, "Définir les boucles", "€"],
   ["Cire modelante", "Cire", "cire", 18, "Modeler une coupe courte", "€€"],
   ["Poudre volume", "Poudre", "poudre", 17, "Donner du volume", "€"],
-  ["Shampoing délicat", "Shampoing", "bebe", 12, "Laver les cheveux de bébé", "€"],
+  ["Shampoing délicat", "Shampoing", "bebe", 12, "Apaiser le cuir chevelu sensible", "€"],
   ["Brume de réveil", "Brume", "brume", 15, "Rafraîchir entre deux lavages", "€"],
   ["Lait de coiffage", "Lait sans rinçage", "lait", 22, "Préparer les longueurs au coiffage", "€€"],
   ["Shampoing solide nomade", "Shampoing", "solide", 13, "Laver en déplacement", "€"],
@@ -55,8 +55,8 @@ const products = [
   ["Mousse aérienne", "Mousse", "mousse", 20, "Soutenir le mouvement", "€€"],
   ["Démêlant junior", "Démêlant", "demelant", 15, "Accompagner le démêlage", "€"],
 ];
-const ageGroups=["Bébé","Enfant","Ado","Adulte","Senior"];
-function productAges(p){if(p[2]==='bebe')return ['Bébé'];if(p[2]==='demelant')return ['Enfant'];if(p[2]==='shampoing')return ageGroups.slice(1);return ageGroups.slice(2)}
+const ageGroups=["Enfant","Ado","Adulte","Senior"];
+function productAges(p){if(p[2]==='bebe')return ageGroups.slice();if(p[2]==='demelant')return ['Enfant'];if(p[2]==='shampoing')return ageGroups.slice(1);return ageGroups.slice(2)}
 function audienceLabel(p){return productAges(p).join(' · ')}
 // Keep the demo usable when browser storage is blocked or contains stale values.
 const memoryData = new Map();
@@ -118,8 +118,8 @@ const productNotes = [
     "Déposez une touche à la racine sur cheveux secs et répartissez du bout des doigts.",
   ],
   [
-    "Un shampoing de la collection petite enfance, pour accompagner le geste de lavage pendant le bain.",
-    "Un adulte applique et rince le produit en suivant les indications de la notice.",
+    "Un shampoing très doux, sans parfum, pour les cuirs chevelus qui tiraillent et pour les enfants à partir de 3 ans.",
+    "Faites mousser une petite noisette dans les mains, massez le cuir chevelu du bout des doigts sans gratter, puis rincez à l’eau tiède.",
   ],
   ["Une brume légère pour retravailler quelques mèches le matin, sans remouiller toute la chevelure.", "Vaporisez dans les mains, pressez les mèches à remettre en forme puis laissez sécher."],
   ["Un lait fluide à répartir sur les longueurs humides pour les préparer au coiffage sans passer par une étape de rinçage.", "Étalez une petite quantité entre les paumes, puis répartissez des mi-longueurs vers les pointes avant de coiffer."],
@@ -140,7 +140,7 @@ const careGuides = {
   gel: ["150 ml", "Gel souple", "Sur cheveux humides", "Formez les boucles avant le séchage et évitez de les manipuler tant qu’elles sont humides."],
   cire: ["50 g", "Pâte modelable", "Sur cheveux secs", "Travaillez d’abord les mèches du dessus avec les doigts, plutôt que de charger les racines."],
   poudre: ["10 g", "Poudre fine", "À la fin du coiffage", "Soulevez une mèche et appliquez localement plutôt que de saupoudrer toute la chevelure."],
-  bebe: ["200 ml", "Gel à rincer", "Pendant le bain", "Gardez le flacon à portée de l’adulte avant le bain et évitez tout contact avec les yeux."],
+  bebe: ["200 ml", "Gel lavant doux", "Au lavage", "Si votre cuir chevelu tiraille, espacez les lavages et rincez à l’eau tiède plutôt que chaude. Évitez le contact avec les yeux."],
   brume: ["100 ml", "Brume aqueuse", "Entre deux lavages", "Ciblez les mèches aplaties après la nuit ; quelques pressions dans les mains suffisent pour commencer."],
   lait: ["150 ml", "Émulsion fluide", "Avant le coiffage", "Sur cheveux fins, commencez aux pointes et gardez la main légère près des racines."],
   solide: ["65 g", "Pain solide", "Au lavage", "En voyage, laissez le pain sécher sur un support ajouré avant de refermer sa boîte."]
@@ -154,7 +154,7 @@ function photoSize(key) {
     ? 'width="667" height="1000"'
     : `width="1100" height="${["hero", "pixie", "cire", "bebe"].includes(key) ? 733 : 825}"`;
 }
-const merchandising = {masque:'Populaire', shampoing:'Essentiel', huile:'Coup de cœur', gel:'Spécial boucles', bebe:'Tout-petits', solide:'Format nomade', pate:'Nouveauté', mousse:'Nouveauté', demelant:'Sélection junior'};
+const merchandising = {masque:'Populaire', shampoing:'Essentiel', huile:'Coup de cœur', gel:'Spécial boucles', bebe:'Peaux sensibles', solide:'Format nomade', pate:'Nouveauté', mousse:'Nouveauté', demelant:'Sélection junior'};
 function productBadge(p){const label=merchandising[p[2]];return label?`<span class="badge" data-kind="${label==='Populaire'?'popular':label==='Nouveauté'?'new':'edit'}">${label}</span>`:''}
 function cards(arr) {
   return (
@@ -211,7 +211,7 @@ const portraits = [["hero","Les boucles libres"],["pate","Le court texturé"],["
 function portraitMarkup(){return `<div class="portrait" role="region" aria-label="Carnet de textures"><div class="portrait-images">${portraits.map(([img,label],i)=>`<img src="assets/${img}.webp" alt="${label}" width="720" height="540" decoding="async" ${i===0?'fetchpriority="high"':'loading="lazy"'} aria-hidden="${i!==0}" class="${i===0?"shown":""}">`).join("")}</div><div class="portrait-bar"><div><small>CARNET DE TEXTURES</small><strong data-caption>01 / ${String(portraits.length).padStart(2,"0")} · ${portraits[0][1]}</strong></div><div class="portrait-controls"><button data-play aria-label="Mettre le diaporama en pause">Ⅱ</button><button data-next aria-label="Portrait suivant">→</button></div></div></div>`;}
 function home() {
   return `<section class="origin-cover"><div class="origin-copy"><span class="eyebrow">NEW H’AIR &nbsp; / &nbsp; NOTRE HISTOIRE</span><h1>Quatre prénoms,<br><em>une même idée.</em></h1><p>Et si choisir un soin commençait par comprendre ses cheveux, plutôt que par remplir son panier ? C’est la question qui nous a réunis.</p><div class="byline">Pauline · Cameron · Louise · Timothée</div></div>${portraitMarkup()}</section><small class="imagecredit">Carnet de textures · Images générées</small>
-<section class="letter"><div>${head("LE MOT DE L’ÉQUIPE", "Pourquoi New H’air ?")}</div><div><p>Entre deux shampoings qui se ressemblent et des conseils qui se contredisent, il n’est pas toujours facile de savoir par où commencer. Nous avons créé cette mini-entreprise pour rendre ce choix plus simple.</p><p>Notre point de départ, ce sont les gestes du quotidien : démêler ses pointes, préserver une boucle ou se coiffer avant de partir. Femmes, hommes, jeunes, seniors et familles avec enfants ou bébés : nous voulons que chacun puisse trouver une routine adaptée à ses cheveux, à son temps et à son budget.</p></div></section>
+<section class="letter"><div>${head("LE MOT DE L’ÉQUIPE", "Pourquoi New H’air ?")}</div><div><p>Entre deux shampoings qui se ressemblent et des conseils qui se contredisent, il n’est pas toujours facile de savoir par où commencer. Nous avons créé cette mini-entreprise pour rendre ce choix plus simple.</p><p>Notre point de départ, ce sont les gestes du quotidien : démêler ses pointes, préserver une boucle ou se coiffer avant de partir. Femmes, hommes, ados, seniors et familles avec enfants : nous voulons que chacun puisse trouver une routine adaptée à ses cheveux, à son temps et à son budget.</p></div></section>
 <section class="intentions">${head("NOTRE FEUILLE DE ROUTE", "Ce que nous voulons changer")}<div class="grid">${[
     [
       "01",
@@ -308,7 +308,7 @@ function render(options = {}) {
     home,
     () =>
       head("COLLECTION NEW H’AIR", "La boutique") +
-      `<section class="everyday"><div><span class="eyebrow">COLLECTION MIXTE · NEW H’AIR</span><h3>Les gestes n’ont pas de genre.</h3><p>Femmes, hommes, ados, seniors : choisissez selon la texture et le geste recherché. Pour les plus petits, découvrez les références bébé et junior.</p></div><div class="everyday-photos">${[['pate','Texturiser'],['mousse','Mettre en volume'],['demelant','Démêler en famille']].map(([img,label])=>`<figure><img loading="lazy" decoding="async" src="assets/${img}.webp" width="440" height="330" alt="${label}"><figcaption>${label}</figcaption></figure>`).join('')}</div></section><div class="filters">${select([...new Set(products.map((x) => x[1]))], "Types de soins")}${select(products.map(x=>x[4]), "Tous les usages")}${select(["€", "€€", "€€€"], "Tous les prix")}${select(["Prix croissant","Prix décroissant"],"Trier par prix")}${select(ageGroups,"Tous les âges")}</div><p id="resultCount" aria-live="polite">${products.length} soins</p><div class="grid" id="catalog">${cards(products)}</div>`,
+      `<section class="everyday"><div><span class="eyebrow">COLLECTION MIXTE · NEW H’AIR</span><h3>Les gestes n’ont pas de genre.</h3><p>Femmes, hommes, ados, seniors : choisissez selon la texture et le geste recherché. Pour les enfants, découvrez nos références douces et junior.</p></div><div class="everyday-photos">${[['pate','Texturiser'],['mousse','Mettre en volume'],['demelant','Démêler en famille']].map(([img,label])=>`<figure><img loading="lazy" decoding="async" src="assets/${img}.webp" width="440" height="330" alt="${label}"><figcaption>${label}</figcaption></figure>`).join('')}</div></section><div class="filters">${select([...new Set(products.map((x) => x[1]))], "Types de soins")}${select(products.map(x=>x[4]), "Tous les usages")}${select(["€", "€€", "€€€"], "Tous les prix")}${select(["Prix croissant","Prix décroissant"],"Trier par prix")}${select(ageGroups,"Tous les âges")}</div><p id="resultCount" aria-live="polite">${products.length} soins</p><div class="grid" id="catalog">${cards(products)}</div>`,
     () =>
       head("CONSULTATION PERSONNELLE", "Mon diagnostic") +
       '<div class="panel" id="quiz"></div>',
